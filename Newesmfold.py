@@ -83,7 +83,7 @@ def init_model(
     # Load model directly from local directory
     model = cast(
         EsmForProteinFolding,
-        EsmForProteinFolding.from_pretrained(model_dir),
+        EsmForProteinFolding.from_pretrained(model_dir, low_cpu_mem_usage=True, torch_dtype=torch.float16, device_map="cuda:0"),
     )
 
     print("Loaded model.")
